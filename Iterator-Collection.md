@@ -1,6 +1,6 @@
-【Iterator】接口
-主要方法？next, hasNext
-为什么存在？抽象出了hasNext、next、remove、forEachRemaining等方法，将不同集合的遍历实现对客户端统一封装，客户端不用关心集合内部结构。每个集合有各自实现了Iterator接口的成员变量。因为这个成员变量的实现要关心集合内部结构，所以会定义成集合类的【内部类】。
+# 【Iterator】接口
+* 主要方法？next, hasNext
+* 为什么存在？抽象出了hasNext、next、remove、forEachRemaining等方法，将不同集合的遍历实现对客户端统一封装，客户端不用关心集合内部结构。每个集合有各自实现了Iterator接口的成员变量。因为这个成员变量的实现要关心集合内部结构，所以会定义成集合类的**【内部类】**。
 Execise：MyListCollection、MyListIterator
  
 【Iterable】接口
