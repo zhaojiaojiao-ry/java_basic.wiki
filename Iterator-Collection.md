@@ -25,7 +25,7 @@ Execise：MyListCollection、MyListIterator
 >>> * Vector实现类：继承AbstractList抽象类，数组实现，【线程安全】但开销大。
 >>>> * Stack实现类：继承Vector类，数组实现，【线程安全】。
 >> * CopyOnWriteArrayList类：实现List接口，【线程安全】，数组实现。
->>> * 如何实现线程安全？读操作无锁可并行；写操作有锁不能并行，实现方式是创建底层数据副本，通过volatile保证写线程对底层数据的操作对读线程立即可见；因为读写操作的是不同的底层数据，所以不会像AbstractList那样触发ConcurrentModificationException。适合读多写少场景，因为复制底层数组占用内存高，无法保证非常实时。关于volatile：https://www.cnblogs.com/dolphin0520/p/3920373.html （有空再看）
+>>> * 如何实现线程安全？读操作无锁可并行；写操作有锁不能并行，实现方式是创建底层数据副本，对副本数据写，然后再将数据引用指向副本数据。通过volatile保证写线程对底层数据的操作对读线程立即可见；因为读写操作的是不同的底层数据，所以不会像AbstractList那样触发ConcurrentModificationException。适合读多写少场景，因为复制底层数组占用内存高，无法保证非常实时。关于volatile：https://www.cnblogs.com/dolphin0520/p/3920373.html （有空再看）
 > * Queue接口：单向队列，尾进头出，除了正常的三个操作add、remove、examine（add、remove、element方法）外，还提供了一组这三个操作（offer、poll、peek），前者失败返回exception，后者失败返回false（适合失败是normal的场景，如使用容量有限的queue时insert失败是normal）。
 >> * AbstractQueue抽象类：继承AbstractCollection抽象类
 >>> * PriorityQueue实现类：继承AbstractQueue抽象类。无限长度优先队列，基于priority heap。排序靠Comparator决定，如果没有指定就按对应数据类型默认的排序方法从小到大排序。
