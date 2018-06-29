@@ -28,12 +28,12 @@ Execise：MyListCollection、MyListIterator
 >>> * 如何实现线程安全？读操作无锁可并行；写操作有锁不能并行，实现方式是创建底层数据副本，对副本数据写，然后再将数据引用指向副本数据。通过volatile保证写线程对底层数据的操作对读线程立即可见；因为读写操作的是不同的底层数据，所以不会像AbstractList那样触发ConcurrentModificationException。适合读多写少场景，因为复制底层数组占用内存高，无法保证非常实时。关于volatile：https://www.cnblogs.com/dolphin0520/p/3920373.html （有空再看）
 > * Queue接口：单向队列，尾进头出，除了正常的三个操作add、remove、examine（add、remove、element方法）外，还提供了一组这三个操作（offer、poll、peek），前者失败返回exception，后者失败返回false（适合失败是normal的场景，如使用容量有限的queue时insert失败是normal）。
 >> * AbstractQueue抽象类：继承AbstractCollection抽象类
->>> * PriorityQueue实现类：继承AbstractQueue抽象类。无限长度优先队列，基于priority heap。排序靠Comparator决定，如果没有指定就按对应数据类型默认的排序方法从小到大排序。
->>> * ConcurrentLinkedQueue实现类：继承AbstractQueue抽象类，实现Queue接口。基于链表。线程安全。非阻塞。
+>>> * PriorityQueue实现类：继承AbstractQueue抽象类。无限长度优先队列，基于priority heap实现。排序靠Comparator决定，如果没有指定就按对应数据类型默认的排序方法从小到大排序。
+>>> * ConcurrentLinkedQueue实现类：继承AbstractQueue抽象类，实现Queue接口。基于链表。【线程安全】【非阻塞】。线程安全通过CAS无锁实现，什么是CAS？
 >> * Deque接口：继承Queue接口。双向队列，头尾均可进出，常用操作add/remove/get/offer/poll/peek x First/Last
 >>> * ArrayDeque实现类：继承AbstractCollection抽象类，实现Deque接口。基于数组实现，队列无大小限制。非线程安全。
->>> * ConcurrentLinkedDeque实现类：继承AbstractCollection抽象类，实现Deque接口。支持多线程访问的，基于链表的双头队列。【线程安全但非阻塞】。
->> * BlockingQueue接口：继承Queue接口，阻塞队列是指支持再add遇到队列满或remove遇到队列空，不立刻返回，而是等待队列不满或不空再执行。4组模式，失败抛异常add/remove/element、失败返回值offer/poll/peek、阻塞线程直到成功put/take/无、阻塞线程指定限时offer/poll/无。不支持null元素。适用于生产者-消费者队列场景，生产者消费者都可以有多个。【线程安全】，读写加锁。
+>>> * ConcurrentLinkedDeque实现类：继承AbstractCollection抽象类，实现Deque接口。支持多线程访问的，基于链表的双头队列。【线程安全】【非阻塞】。
+>> * BlockingQueue接口：继承Queue接口，阻塞队列是指支持再add遇到队列满或remove遇到队列空，不立刻返回，而是等待队列不满或不空再执行。4组模式，失败抛异常add/remove/element、失败返回值offer/poll/peek、阻塞线程直到成功put/take/无、阻塞线程指定限时offer/poll/无。不支持null元素。适用于生产者-消费者队列场景，生产者消费者都可以有多个。【线程安全】【阻塞】，【读写均加锁】。
 >>> * ArrayBlockingQueue实现类：继承AbstractQueue抽象类，实现BlockingQueue。基于循环数组实现的定长阻塞队列，FIFO，对满数组put或对空数组take会阻塞。线程安全通过lock实现，阻塞通过condition的await/singal方法实现。
 >>> * LinkedBlockingQueue实现类：继承AbstractQueue抽象类，实现BlockingQueue。基于链表实现的可选长度阻塞队列，FIFO，线程安全。
 >>> * PriorityBlockingQueue实现类：继承AbstractQueue抽象类，实现BlockingQueue。
@@ -47,13 +47,13 @@ Execise：MyListCollection、MyListIterator
 >>> * 二者都是线程安全，允许多线程访问且不会有不确定的结果
 >>> * 前者非阻塞，后者阻塞
 >>> * ConcurrentLinkedQueue基于CAS算法实现；LinkedBlockQueue基于锁实现。前者效率更高。
->>> * ConcurrentLinkedQueue的size方法需要遍历链表开销大，且不能保证在遍历过程中没有新的读写，所以得到的size不保证准确；LinkedBlockQueue有属性size记录了size。
-> * Set接口：不重复元素，如果set中的元素是可修改的且元素被修改导致equal属性发生变化那set的行为是不可预期的。
+>>> * ConcurrentLinkedQueue的size方法需要遍历链表开销大，且不能保证在遍历过程中没有新的读写，所以得到的size不保证准确；LinkedBlockQueue有属性size记录了size，可以直接返回。
+> * Set接口：不重复元素，如果set中的元素是可修改的mutable且元素被修改导致equal属性发生变化那set的行为是不可预期的。
 >> * AbstractSet抽象类：继承AbstractCollection抽象类，实现Set接口。
->>> * HashSet实现类：继承AbstractSet抽象类，实现Set接口。基于hashmap实现的set。非线程安全。不保证元素遍历顺序。会依次使用hashCode和equals方法来判断两个元素是否相同。
->>>> * LinkedHashSet实现类：继承HashSet类，实现Set接口。基于hash table和双向链表实现的set。非线程安全。保证元素遍历顺序和初次插入顺序一致。
->>> * CopyOnWriteArraySet实现类：继承AbstractSet抽象类，实现Set接口。基于数组实现的set。线程安全。读开销小，写开销大因为需要copy数组副本。
+>>> * HashSet实现类：继承AbstractSet抽象类，实现Set接口。基于hashmap实现的set。非线程安全。不保证元素遍历顺序。会依次使用【hashCode】和【equals】方法来判断两个元素是否相同。【非线程安全】
+>>>> * LinkedHashSet实现类：继承HashSet类，实现Set接口。基于hash table和双向链表实现的set。【非线程安全】。保证元素遍历顺序和初次插入顺序一致。
+>>> * CopyOnWriteArraySet实现类：继承AbstractSet抽象类，实现Set接口。基于数组实现的set。【线程安全】。读开销小，写开销大因为需要copy数组副本。
 >> * SortedSet接口：实现Set接口。元素有序的set，元素遍历是按照comparator定义从小到大，comparator的定义和equals要一致。
 >>> * NavigableSet接口：继承SortedSet接口。支持返回查询元素的最match元素，如查询元素的lower、floor、ceiling、higher元素。
->>>> * TreeSet实现类：继承AbstractSet抽象类，实现NavigableSet接口。基于treemap实现的有序set。add、remove、contains操作时间复杂度log(n)。非线程安全。
+>>>> * TreeSet实现类：继承AbstractSet抽象类，实现NavigableSet接口。基于treemap实现的有序set。add、remove、contains操作时间复杂度log(n)。【非线程安全】。
 
