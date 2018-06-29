@@ -16,7 +16,7 @@ Execise：MyListCollection、MyListIterator
 * 为什么存在？在Iterable可迭代的操作上，集合增加了size、contains等通用操作。可迭代为什么从集合操作中单独封装出来，当然是因为除了集合还有别的人在用Iterable啊（以后再说吧）。
 * Collection接口的继承树
 > * AbstractCollection抽象类：Collection接口的一个简单实现，为了减少实现这个接口的成本，将可以通用的方法实现写好了，其他类只需要实现iterator和size方法就可以了。以后的Abstract开头的类都是类似的作用。
-> *List接口
+> * List接口
 >> * AbstractList抽象类：继承AbstractCollection抽象类，存在原因和AbstractCollection类似，减少随机访问list的实现成本。
 >>> * list的迭代器有fast-fail的特质：这是指，如果在iterator执行next、remove等操作时，发现list的size发生不期望的变化，那这些操作会抛出CocurrentModificationException，避免对list的错误操作。实现的方法是，list维护一个成员变量modTime记录list size变化的次数，iterator维护一个成员变量expectedModTime记录iterator期望的list size变化次数，每次操作时比较两者。
 >>> * ArrayList实现类：继承AbstractList抽象类，数组实现，【非线程安全】。
