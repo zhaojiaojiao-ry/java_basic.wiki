@@ -77,7 +77,7 @@
 * 解析
 将常量池内的符号引用转换为直接引用。
 * 初始化
-从这步开始执行代码定义的构造操作。
+执行父类和当前类的静态初始化器和静态初始化块。
 ## 类加载器
 * 3种类加载器：bootstrap classloader、extension classloader、app classloader。
 * 3种类加载器的主要区别是加载的目录不同。bootstrap默认是javahome lib目录下，ext默认是javahome lib ext目录下，app是$classpath路径下的。
