@@ -5,7 +5,7 @@
 * 本地方法栈native method stack：和vm stack类似。只是vm stack保存java方法服务，native method stack保存【native方法】服务。
 2. 多线程共享区域
 * java堆java heap：保存对象实例、数组。这部分是【垃圾管理器主要负责的部分】。，也叫GC（garbage collectin） Heap。
-* 方法区method area：保存类信息、常量、静态变量等。内部包含runtime constant pool，保存字符量、符号引用。垃圾回收在这部分比较少见。
+* 方法区method area：保存类信息、常量、静态变量等。内部包含runtime constant pool，保存字符量（一般说的常量）、符号引用（字段、方法描述符，类、接口的全限定名）。垃圾回收在这部分比较少见。
 
 除了jvm内存外，还有一部分直接内存direct memory属于主机内存，是可以使用native函数库直接分配的内存。
 
