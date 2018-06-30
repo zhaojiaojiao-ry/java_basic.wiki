@@ -79,8 +79,8 @@
 * 初始化
 从这步开始执行代码定义的构造操作。
 ## 类加载器
-3种类加载器：bootstrap classloader、extension classloader、app classloader。
-3种类加载器的主要区别是加载的目录不同。bootstrap默认是javahome lib目录下，ext默认是javahome lib ext目录下，app是$classpath路径下的。
-3种加载器有父子关系，不是继承的父子关系，而是加载器的父子属性关系。
-双亲委派模型：加载过程中，会先使用底层的加载器，在加载器缓存中查找是否已经加载过了，如果没有交给父加载器，依次如此交给顶级加载器。顶级加载器尝试在自己负责的目录下查找，如果成功则返回，如果不成功则交回给下面的子加载器加载，直到某一个子加载器加载成功，或都没有成功。
+* 3种类加载器：bootstrap classloader、extension classloader、app classloader。
+* 3种类加载器的主要区别是加载的目录不同。bootstrap默认是javahome lib目录下，ext默认是javahome lib ext目录下，app是$classpath路径下的。
+* 3种加载器有父子关系，不是继承的父子关系，而是加载器的父子属性关系。
+* 双亲委派模型：加载过程中，会先使用底层的加载器，在加载器缓存中查找是否已经加载过了，如果没有交给父加载器，依次如此交给顶级加载器。顶级加载器尝试在自己负责的目录下查找，如果成功则返回，如果不成功则交回给下面的子加载器加载，直到某一个子加载器加载成功，或都没有成功。
 https://blog.csdn.net/briblue/article/details/54973413
