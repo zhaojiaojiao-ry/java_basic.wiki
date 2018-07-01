@@ -21,5 +21,7 @@
 5. Autowired：注入一个已有的bean。
 6. SpringBootApplication：主要包括Configuration、EnableAutoConfiguration、ComponentScan。
 
-# spring容器
-# springboot的启动过程
+# spring IoC
+1. IoC：控制反转。所有实例的创建和销毁都由spring来控制，控制对象生存周期的不再是引用他的对象，而是spring，所有对象都被spring控制。
+2. DI：依赖注入。在系统运行中，动态的向某个对象提供他需要的其他对象。-注入是通过反射实现的。
+3. 启动过程：初始化容器加载resource，生成BeanDefinition，将BeanDefinition注册到容器 todo补充
