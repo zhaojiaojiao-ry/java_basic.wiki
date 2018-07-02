@@ -42,7 +42,7 @@ synchronized允许对一个变量执行lock、unlock。unlock之前必须将工�
 3. 乐观并发，非阻塞，CAS（compare and swap）：前一条指令先获取变量V的当前值A。在修改变量V时，如果旧值是A，新值是B就修改，V=B；否则代表V已经被别人改过了，不操作。但是有个逻辑漏洞，即使旧值是A，也不能保证没有线程修改过V呀。。。增加版本号。
 4. ThreadLocal：每个线程单独拥有一个对象实例，不存在线程安全问题。https://www.cnblogs.com/jasongj/p/8079718.html
 5. 【是不是使用了synchronized就一定线程安全了？什么时候同时使用synchronized和volatile？】如果synchronized内部存在对flag赋值且可能存在指令重排，那么可能导致flag字段被提前赋值但实际应该在前面执行的指令还没执行完，此时为了禁止指令重排，为flag变量加上volatile标识。如果synchronized内部内逻辑不存在对flag赋值，就不用加volatile了。
-6. volatile常用场景：1. 单独flag变量作为状态判断，用volatile；2. double check如单例模式，用synchronized加volatile。（单例模式为什么要synchronized加双重检查，假设线程1和2都经过了第一个instance为空的判断到达synchronized，线程1创建了instance，第二重检查是为了不让线程2重复instance创建；那为什么要用volatile，因为线程1在synchronized内部可能出现指令重排导致instance先赋值再初始化，这样线程3发现instance非空就直接用了错误的instance）。
+6. volatile常用场景：1. 单独flag变量作为状态判断，用volatile；2. double check如单例模式，用synchronized加volatile。（单例模式为什么要synchronized加双重检查，假设线程1和2都经过了第一个instance为空的判断到达synchronized，线程1创建了instance，第二重检查是为了不让线程2重复instance创建；那为什么要用volatile，因为线程1在synchronized内部可能出现指令重排导致instance先赋值再初始化，这样线程3发现instance非空就直接用了错误的instance）。https://blog.csdn.net/chenchaofuck1/article/details/51702129
 
 # 进程与线程
 * 进程：资源分配的单元。
