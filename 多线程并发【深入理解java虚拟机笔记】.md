@@ -53,6 +53,9 @@ synchronized允许对一个变量执行lock、unlock。unlock之前必须将工�
 几个分类：可执行任务，任务状态结果，任务执行器
 
 可执行任务|任务状态结果|任务执行器
+
 Runnable | 无结果可获取 | Thread、Executor
-Callable | Future (Callable.call返回) | ExecutorService
+
+Callable | Future (通过ExecutorService.submit返回获得) | ExecutorService
+
 FutureTask(实现了Runnbable和Future） | FutureTask本身 | Thread、Executor、ExecutorService 
