@@ -56,8 +56,11 @@ synchronized允许对一个变量执行lock、unlock。unlock之前必须将工�
 
 可执行任务 | 任务状态结果 | 任务执行器
 
-Runnable | 无结果可获取 | Thread、Executor
+Runnable | 无结果可获取 | Thread、Executor、ExecutorService
 
 Callable | Future (通过ExecutorService.submit返回获得) | ExecutorService
 
 FutureTask(实现了Runnbable和Future） | FutureTask本身 | Thread、Executor、ExecutorService 
+
+* 继承关系从父到子是Executor、ExecutorService、AbstractExecutorService、ThreadPoolExecutor。Executor支持运行，ExecutorService可以获得运行返回、还提供了shutdown用来停止运行。ThreadPoolExecutor就是线程池了，线程池的成员属性主要包括任务队列和线程集合。
+* 另有Executors类，作为这些类的工厂类，常用来返回ExecutorService实例，实际是ThreadPoolExecutor实例。
