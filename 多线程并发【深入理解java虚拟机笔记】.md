@@ -48,3 +48,11 @@ synchronized允许对一个变量执行lock、unlock。unlock之前必须将工�
 
 # spring框架下什么时候需要考虑多线程
 如果定义的是单例bean，那么web服务器接收到的多个线程都会共享这个单例bean。如controller、dao。如果其中有成员变量，就需要考虑线程安全了。
+
+# 多线程使用
+几个分类：可执行任务，任务状态结果，任务执行器
+
+可执行任务|任务状态结果|任务执行器
+Runnable | 无结果可获取 | Thread、Executor
+Callable | Future (Callable.call返回) | ExecutorService
+FutureTask(实现了Runnbable和Future） | FutureTask本身 | Thread、Executor、ExecutorService 
